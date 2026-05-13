@@ -1,0 +1,13 @@
+export CUDA_VISIBLE_DEVICES=""
+
+# forward
+mpirun -np 56 ./PFAST_run ../par/RT_SynMod2D_FW.inp
+# inverse
+# 透射
+mpirun -np 56 ./PFAST_run ../par/RT_SynMod2D_Inv.inp 50 1
+# 反射
+mpirun -np 56 ./PFAST_run ../par/RT_SynMod2D_Inv.inp 50 2
+# 都用
+mpirun -np 56 ./PFAST_run ../par/RT_SynMod2D_Inv.inp 50 3
+mpirun -np 30 ./PFAST_run ../par/RT_SynMod2D_Inv.inp 50 3
+
